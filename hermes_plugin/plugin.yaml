@@ -1,0 +1,8 @@
+name: dws-dingtalk-tools
+version: 0.1.0
+description: DingTalk message search, forward, and combine-forward tools backed by dws CLI
+tools:
+  - dingtalk_search
+  - dingtalk_forward
+  - dingtalk_combine_forward
+toolset: dws_dingtalk_extra

@@ -1,0 +1,40 @@
+# dws-hermes-connector 配置示例
+# 将此文件复制为 ~/.hermes/config.yaml 中的 dingtalk 平台配置段
+# 详细说明见 README.md
+
+platforms:
+  dingtalk:
+    enabled: true
+    extra:
+      # dws CLI 二进制路径（默认在 PATH 中查找）
+      dws_bin: "dws"
+
+      # Profile 隔离数据根目录（每个 Hermes Profile 在此目录下拥有独立子目录）
+      # 每个 Profile 的 dws 配置、keychain、状态文件都在此目录的子目录中
+      data_dir: "~/.hermes/dws_data"
+
+      # 轮询间隔（秒）。消息延迟最坏 = poll_interval，建议 2-5
+      poll_interval: 3.0
+
+      # 冷启动回溯时间（秒）。首次启动时从当前时间减去这个值开始拉取
+      poll_lookback_seconds: 300
+
+      # 单次轮询每个会话最多拉取的消息数
+      max_messages_per_poll: 100
+
+      # 群聊是否需要 @机器人 才触发。设为 true 时只有 @ 到当前用户才响应
+      require_mention: false
+
+      # 额外的触发关键词（除 @ 之外）。匹配大小写不敏感
+      mention_patterns: []
+
+      # 允许触发的用户白名单（userId 列表）。为空表示允许所有用户
+      allowed_users: []
+
+      # 消息搜索默认返回条数（dingtalk_search 工具的 limit 默认值）
+      search_default_limit: 20
+
+      # --- 以下参数一般无需修改 ---
+
+      # Profile 名称（通常由 Hermes gateway 自动注入，不需要手动配置）
+      # profile_name: "default"
